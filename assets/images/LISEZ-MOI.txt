@@ -1,0 +1,2 @@
+Placez ici votre photo de profil et nommez-la exactement : photo.jpg
+(format portrait conseillé, environ 400 x 480 pixels).

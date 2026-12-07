@@ -4,58 +4,56 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Joshimi Michel Portfolio</title>
-    <meta
-      name="description"
-      content="Spécialiste SIG, gestion de données de terrain et développement d'applications à Madagascar."
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/chatbot.css" />
   </head>
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="logo" href="#accueil">J. M. ANDRIANARAHINJAKA</a>
         <nav aria-label="Navigation principale">
-          <a href="#apropos">Qui suis-je ?</a><a href="#expertises">Savoir-faire</a
-          ><a href="#experiences">Expérience</a><a href="#parcours">Parcours</a
-          ><a href="#competences">Compétences</a
-          ><a href="#references">Références</a><a href="#contact">Contact</a>
+          <a href="#apropos">A propos</a>
+          <a href="#expertises">Qualification</a>
+          <a href="#experiences">Expérience</a>
+          <a href="#parcours">Parcours</a>
+          <a href="#competences">Compétences</a>
+          <a href="#references">Références</a>
+          <a href="#contact">Contact</a>
         </nav>
+        <div class="translate-cotntainer">
+          <button id="translateBtn" class="translate-btn">
+            🌐 Traduction
+          </button>
+          <div id="languageMenu" class="language-menu">
+            <button onclick="changeLanguage('en')">
+              🇬🇧 Anglais
+            </button>
+            <button onclick="changeLanguage('fr')">
+              🇫🇷 Français
+            </button>
+            <button onclick="changeLanguage('de')">
+              🇩🇪 Deutsch
+            </button>
+            <button onclick="changeLanguage('pl')">
+              🇵🇱 Polski
+            </button>
+            <button onclick="changeLanguage('mg')">
+              🇲🇬 Malagasy
+            </button>
+          </div>
+        </div>
       </div>
     </header>
-
     <div class="hero" id="accueil">
-      <svg
-        viewBox="0 0 800 800"
-        fill="none"
-        stroke="#2d7d8f"
-        stroke-width="1.5"
-        aria-hidden="true"
-      >
-        <path
-          d="M400 60C560 50 740 170 745 350 750 540 600 740 400 745 220 750 70 610 60 420 50 240 220 70 400 60Z"
-        />
-        <path
-          d="M400 120C530 115 690 215 692 360 695 520 570 690 405 692 255 695 125 575 118 430 110 280 250 125 400 120Z"
-        />
-        <path
-          d="M400 180C505 178 635 255 638 370 640 495 540 635 408 638 290 640 182 545 176 435 170 315 285 182 400 180Z"
-        />
-        <path
-          d="M400 240C480 240 582 295 584 385 585 475 505 580 412 582 325 584 240 515 236 440 232 345 318 240 400 240Z"
-        />
-        <path
-          d="M400 300C455 300 528 335 530 400 531 462 478 530 416 531 360 532 300 485 297 440 294 372 345 300 400 300Z"
-        />
-        <path
-          d="M400 360C428 360 470 378 471 412 472 445 445 480 418 481 392 481 360 458 358 432 356 395 375 360 400 360Z"
-          stroke="#e0a526"
-        />
+      <svg viewBox="0 0 800 800" fill="none" stroke="#2d7d8f" stroke-width="1.5" aria-hidden="true">
+        <path d="M400 60C560 50 740 170 745 350 750 540 600 740 400 745 220 750 70 610 60 420 50 240 220 70 400 60Z"/>
+        <path d="M400 120C530 115 690 215 692 360 695 520 570 690 405 692 255 695 125 575 118 430 110 280 250 125 400 120Z"/>
+        <path d="M400 180C505 178 635 255 638 370 640 495 540 635 408 638 290 640 182 545 176 435 170 315 285 182 400 180Z"/>
+        <path d="M400 240C480 240 582 295 584 385 585 475 505 580 412 582 325 584 240 515 236 440 232 345 318 240 400 240Z"/>
+        <path d="M400 300C455 300 528 335 530 400 531 462 478 530 416 531 360 532 300 485 297 440 294 372 345 300 400 300Z"/>
+        <path d="M400 360C428 360 470 378 471 412 472 445 445 480 418 481 392 481 360 458 358 432 356 395 375 360 400 360Z" stroke="#e0a526"/>
       </svg>
       <div class="wrap">
         <img
@@ -78,7 +76,7 @@
     <section id="apropos">
       <div class="wrap about">
         <div>
-          <h2>Qui je suis</h2>
+          <h2>A propos</h2>
           <p  style="text-align: justify;">
            Titulaire d'un Master professionnel de l'École de Management et d'Innovation Technologique (EMIT) de Fianarantsoa, 
            j'interviens à l'intersection de trois domaines : les systèmes d'information géographique (SIG), 
@@ -99,7 +97,7 @@
 
     <section id="expertises">
       <div class="wrap">
-        <h2>Savoir-faire</h2>
+        <h2>Qualification</h2>
         <div class="cards">
           <div class="card">
             <h3>SIG et cartographie</h3>
@@ -399,7 +397,6 @@
       </div>
     </div>
     </section>
-
     <section id="contact" class="contact">
       <div class="wrap">
         <h2>Contact</h2>
@@ -427,9 +424,166 @@
         </div>
       </div>
     </section>
-    <footer>
-      © 2025 Joshimi Michel ANDRIANARAHINJAKA · Je confirme que toutes les
-      informations figurant dans ce portfolio sont véridiques.
-    </footer>
+      <!-- ASSISTANT IA -->
+      <div class="ai-widget">
+          <!-- Bouton avatar -->
+          <button class="ai-toggle" id="aiToggle" aria-label="Ouvrir l'assistant IA" aria-expanded="false">
+              <span class="avatar">
+                  <span class="avatar-face">🤖</span>
+                  <span class="avatar-indicator"></span>
+              </span>
+              <span class="ai-pulse"></span>
+          </button>
+          <!-- Fenêtre de discussion -->
+          <section class="ai-window" id="aiWindow" aria-label="Assistant intelligent" aria-hidden="true">
+              <!-- HEADER -->
+              <div class="ai-header">
+                  <div class="ai-profile">
+                      <div class="ai-header-avatar">🤖</div>
+                      <div>
+                          <h3>Assistant IA</h3>
+                          <span class="ai-status">
+                              <span></span> En ligne
+                          </span>
+                      </div>
+                  </div>
+                  <button id="aiClose" class="ai-close" aria-label="Fermer">✕</button>
+              </div>
+              <!-- MESSAGES -->
+              <div class="ai-messages" id="aiMessages" aria-live="polite" aria-relevant="additions">
+                  <div class="ai-welcome">
+                      <div class="welcome-avatar">🤖</div>
+                      <h3>Bonjour ! 👋</h3>
+                      <p>
+                          Je suis votre assistant intelligent.
+                          Posez-moi vos questions en français,
+                          anglais ou malagasy.
+                      </p>
+                      <div class="ai-suggestions">
+                          <button type="button" data-question="Bonjour, présente-toi.">
+                              Qui es-tu ?
+                          </button>
+                          <button type="button" data-question="What can you do?">
+                              Que peux-tu faire ?
+                          </button>
+                          <button type="button" data-question="Afaka miteny Malagasy ve ianao?">
+                              Miteny Malagasy ?
+                          </button>
+                      </div>
+                  </div>
+              </div>
+              <!-- INDICATEUR DE SAISIE -->
+              <div class="ai-typing" id="aiTyping" hidden>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <small>L'assistant réfléchit...</small>
+              </div>
+              <!-- FORMULAIRE -->
+              <form class="ai-form" id="aiForm">
+                  <input type="text" id="aiInput" placeholder="Écrivez votre message..." maxlength="2000" autocomplete="off" required>
+                  <button type="submit" id="aiSend">
+                      ➤
+                  </button>
+              </form>
+          </section>
+      </div>
+      <footer>
+        © 2025 Joshimi Michel ANDRIANARAHINJAKA · Je confirme que toutes les
+        informations figurant dans ce portfolio sont véridiques.
+      </footer>
   </body>
 </html>
+<script type="text/Javascript" src="assets/js/traduction.js"></script>
+<script type="text/Javascript"  src="assets/js/chatbot.js"></script>
+<script type="text/Javascript">
+    const translateBtn = document.getElementById("translateBtn");
+    const languageMenu = document.getElementById("languageMenu");
+
+    // Ouvrir / fermer le menu
+    translateBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        languageMenu.classList.toggle("active");
+    });
+
+    // Fermer en cliquant ailleurs
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".translate-container")) {
+            languageMenu.classList.remove("active");
+        }
+    });
+
+    // Fonction de traduction
+    function changeLanguage(language) {
+
+        // Appeler ton système de traduction existant
+        if (typeof window.changeLanguage === "function") {
+            window.changeLanguage(language);
+        }
+
+        languageMenu.classList.remove("active");
+    }
+</script>
+<style>
+  .translate-container {
+      position: relative;
+      margin-left: auto;
+  }
+
+  .translate-btn {
+      background: #e6a91e;
+      color: #071d25;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s ease;
+  }
+
+  .translate-btn:hover {
+      background: #ffc43d;
+      transform: translateY(-2px);
+  }
+
+  .language-menu {
+      display: none;
+      position: absolute;
+      top: 48px;
+      right: 0;
+      min-width: 165px;
+      background: #09232b;
+      border: 1px solid #244650;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,.3);
+      z-index: 1000;
+  }
+
+  .language-menu.active {
+      display: block;
+  }
+
+  .language-menu button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: transparent;
+      color: white;
+      text-align: left;
+      cursor: pointer;
+  }
+
+  .language-menu button:hover {
+      background: #e6a91e;
+      color: #071d25;
+  }
+
+  @media(max-width: 768px) {
+      .translate-container {
+          margin: 10px auto;
+      }
+  }
+</style>
