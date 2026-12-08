@@ -14,35 +14,40 @@
     <header class="top">
       <div class="wrap">
         <nav aria-label="Navigation principale">
-          <a href="#apropos">A propos</a>
-          <a href="#expertises">Qualification</a>
-          <a href="#experiences">Expérience</a>
-          <a href="#parcours">Parcours</a>
-          <a href="#competences">Compétences</a>
-          <a href="#references">Références</a>
-          <a href="#contact">Contact</a>
+          <a href="#apropos" data-i18n="nav_about">A propos</a>
+          <a href="#expertises" data-i18n="nav_qualification">Qualification</a>
+          <a href="#experiences" data-i18n="nav_experience">Expérience</a>
+          <a href="#parcours" data-i18n="nav_parcours">Parcours</a>
+          <a href="#competences" data-i18n="nav_competence">Compétences</a>
+          <a href="#references" data-i18n="nav_reference">Références</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
         </nav>
-        <div class="translate-cotntainer">
+        <div class="translate-container">
           <button id="translateBtn" class="translate-btn">
-            🌐 Traduction
+            🌐 <span data-i18n="btn_trad"></span>
           </button>
           <div id="languageMenu" class="language-menu">
-            <button onclick="changeLanguage('en')">
+            <button type="button" data-language="en">
               🇬🇧 Anglais
             </button>
-            <button onclick="changeLanguage('fr')">
+            <button type="button" data-language="fr">
               🇫🇷 Français
             </button>
-            <button onclick="changeLanguage('de')">
+            <button type="button" data-language="de">
               🇩🇪 Deutsch
             </button>
-            <button onclick="changeLanguage('pl')">
+            <button type="button" data-language="pl">
               🇵🇱 Polski
             </button>
-            <button onclick="changeLanguage('mg')">
-              🇲🇬 Malagasy
-            </button>
           </div>
+            <!--Element necessaire au Javascript de type Hidden-->
+            <select id="languageSelect" hidden>
+              <option value="en">Anglais</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="pl">Polski</option>
+              <option value="mg">Malagasy</option>
+            </select>
         </div>
       </div>
     </header>
@@ -56,41 +61,33 @@
         <path d="M400 360C428 360 470 378 471 412 472 445 445 480 418 481 392 481 360 458 358 432 356 395 375 360 400 360Z" stroke="#e0a526"/>
       </svg>
       <div class="wrap">
-        <img
-          class="photo"
-          src="images/photo.jpg"
-          alt="Portrait de Charles Edmond Andrianirina"
-          onerror="this.style.display = 'none'"
-        />
+        <img class="photo" src="assets/images/photo.png" alt="Joshmi Michel" onerror="this.style.display = 'none'"/>
         <div>
           <h1>Joshimi Michel<br />ANDRIANARAHINJAKA</h1>
-          <p class="role">
+          <p class="role" data-i18n="role">
             Géomaticien et développeur d'applications, spécialisé dans la gestion des données
           </p>
-          <a class="btn p" href="#contact">Me contacter</a
-          ><a class="btn s" href="#experiences">Voir mes expériences</a>
+          <a class="btn p" href="#contact" data-i18n="btn_contact">Me contacter</a
+          ><a class="btn s" href="#experiences" data-i18n="btn_experience">Voir mes expériences</a>
         </div>
       </div>
     </div>
-
     <section id="apropos">
       <div class="wrap about">
         <div>
-          <h2>A propos</h2>
-          <p  style="text-align: justify;">
-           Titulaire d'un Master professionnel de l'École de Management et d'Innovation Technologique (EMIT) de Fianarantsoa, 
-           j'interviens à l'intersection de trois domaines : les systèmes d'information géographique (SIG), 
-           le développement d'applications web et intranet, et la gestion des données informatiques.
+          <h2 data-i18n="nav_about">A propos</h2>
+          <p data-i18n="paragraph1">
+              Titulaire d’un Master professionnel de l’École de Management et d’Innovation Technologique (EMIT) de Fianarantsoa, je souhaite mettre mes compétences en systèmes d’information géographique, en développement web et en gestion des données au service de votre organisation. Particulièrement motivé par le développement mobile, je m’intéresse à la conception d’applications pratiques, accessibles et adaptées aux besoins des utilisateurs. Curieux et déterminé, je suis prêt à approfondir mes compétences, à m’investir pleinement dans de nouveaux projets et à relever les défis qui me permettront de contribuer à la réalisation de solutions mobiles innovantes.
           </p>
-          <p style="text-align: justify;">
-           Curieux et motivé, j'aime sortir de ma zone de confort pour acquérir de nouvelles connaissances et relever de nouveaux défis.
+          <p data-i18n="paragraph2">
+            Curieux et déterminé, je suis prêt à approfondir mes compétences, à m’investir pleinement dans de nouveaux projets et à relever les défis qui me permettront de contribuer à la réalisation de solutions mobiles innovantes.
           </p>
         </div>
         <dl class="facts">
-          <dt>Diplôme</dt>
-          <dd>Master professionnel, EMIT</dd>
-          <dt>Langues</dt>
-          <dd>Malagasy, français, anglais</dd>
+          <dt data-i18n="diplome">Diplôme</dt>
+          <dd data-i18n="master">Master professionnel, EMIT</dd>
+          <dt data-i18n="langue">Langues</dt>
+          <dd data-i18n="langueList">Malagasy, français, anglais</dd>
         </dl>
       </div>
     </section>
@@ -101,26 +98,20 @@
         <div class="cards">
           <div class="card">
             <h3>SIG et cartographie</h3>
-            <p style="text-align: justify;">
-              Cartographie thématique, étude de l'occupation du sol et analyse d'images satellitaires grâce à QGIS, 
-              ArcGIS et Google Earth Engine.
+            <p>
+              Avec une expérience significative en pilotage de projets SIG et en cartographie, je maîtrise la collecte, le traitement et l’analyse de données spatiales ainsi que la création de cartes thématiques. Je suis capable d’utiliser des outils SIG pour visualiser les données, réaliser des analyses géographiques et produire des supports cartographiques clairs et adaptés aux besoins des projets.
             </p>
           </div>
           <div class="card">
             <h3>Gestion de données</h3>
             <p>
-              Conception et administration d'une base de données 
-              géospatiale (PostgreSQL/PostGIS) pour centraliser, 
-              structurer et sécuriser les données d'un projet. 
-              Mise en place de procédures de contrôle qualité,
-              de nomenclatures standardisées et de sauvegardes régulières.
+             Conception, administration et optimisation de bases de données spatiales et relationnelles, notamment sous PostgreSQL/PostGIS, afin de centraliser, structurer, sécuriser et garantir la qualité des données du projet.
             </p>
           </div>
           <div class="card">
             <h3>Développement</h3>
-            <p style="text-align: justify;">
-              Applications web et desktop (Java, PHP, Python), 
-               de la conception UML à la mise en place de la base de données.
+            <p>
+              Je possède des compétences en développement web et mobile, de la conception d’interfaces à la création de fonctionnalités adaptées aux besoins des utilisateurs. Je maîtrise les principales étapes d’un projet, notamment le développement, les tests et la maintenance, et je suis capable de travailler avec différentes technologies pour concevoir des applications performantes, accessibles et évolutives.
             </p>
           </div>
         </div>
@@ -489,13 +480,15 @@
           </section>
       </div>
       <footer>
-        © 2025 Joshimi Michel ANDRIANARAHINJAKA · Je confirme que toutes les
-        informations figurant dans ce portfolio sont véridiques.
+         <p id="foot">
+          &copy; <span id="year"></span> Joshimi Michel ANDRIANARAHINJAKA · Je confirme que toutes les
+            informations figurant dans ce portfolio sont véridiques.
+         </p>
       </footer>
   </body>
 </html>
-<script type="text/Javascript" src="assets/js/traduction.js"></script>
-<script type="text/Javascript"  src="assets/js/chatbot.js"></script>
+<script type="text/Javascript" src="assets/js/traduction.js" defer></script>
+<script type="text/Javascript"  src="assets/js/chatbot.js" defer></script>
 <script type="text/Javascript">
     const translateBtn = document.getElementById("translateBtn");
     const languageMenu = document.getElementById("languageMenu");
@@ -512,24 +505,15 @@
             languageMenu.classList.remove("active");
         }
     });
-
-    // Fonction de traduction
-    function changeLanguage(language) {
-
-        // Appeler ton système de traduction existant
-        if (typeof window.changeLanguage === "function") {
-            window.changeLanguage(language);
-        }
-
-        languageMenu.classList.remove("active");
-    }
+    //  Date footer 
+    document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 <style>
   .translate-container {
       position: relative;
       margin-left: auto;
+      float: right;
   }
-
   .translate-btn {
       background: #e6a91e;
       color: #071d25;
@@ -541,12 +525,10 @@
       cursor: pointer;
       transition: .3s ease;
   }
-
   .translate-btn:hover {
       background: #ffc43d;
       transform: translateY(-2px);
   }
-
   .language-menu {
       display: none;
       position: absolute;
