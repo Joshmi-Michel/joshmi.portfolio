@@ -4,6 +4,6 @@
    -Français
    -Malagasy
    -Allemand
-   -Pplonais
+   -Plonais
 # Deployement sur Netlify
    -> npx netlify deploy
