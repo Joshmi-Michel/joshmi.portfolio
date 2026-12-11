@@ -1,5 +1,5 @@
 # Portfolio – Joshmi Michel ANDRIANARAHINJAKA
-# AGENT IA pour ChatBot et Traduction Multilangues:
+# Traduction Multilangues:
    -Anglais
    -Français
    -Malagasy
