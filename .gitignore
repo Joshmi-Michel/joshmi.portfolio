@@ -8,7 +8,7 @@ node_modules/
 !.env.example
 
 # Netlify
-.netlify/
+.netlify/functions
 
 # Logs
 npm-debug.log*
