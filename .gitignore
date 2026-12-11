@@ -4,8 +4,8 @@ node_modules/
 
 # Fichiers de configuration sensibles
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
 
 # Netlify
 .netlify/
