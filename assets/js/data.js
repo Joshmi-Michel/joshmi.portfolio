@@ -149,26 +149,14 @@ const competences = [{
 },];
 
 const references = [{
-    nom: "M. ANDRIAMIHAINGO Narivelo",
-    role: "Président fondateur, ONG VONJY IV, Antananarivo",
-    contact: "034 04 137 55",
-},{
-    nom: "Mme ANNIE Solange",
-    role: "Responsable, ONG VONJY IV, Antananarivo",
-    contact: "034 97 990 58",
-},{
-    nom: "M. RAKOTOMALALA Hobinirina",
-    role: "Développeur Odoo, KASIA SARLU, Fianarantsoa",
-    contact: "034 28 784 61",
-},{
-    nom: "M. RANDRIANOMENJANAHARY Noelson",
+    nom: "Mr. RANDRIANOMENJANAHARY Noelson",
     role: "Responsable SIG, Région Haute Matsiatra",
     contact: "noelsonr@gmail.com",
     mail: true,
 },{
-    nom: "M.",
-    role: "Responsable de suivi des clients, Société Lazan'i Betsileo",
-    contact: "033 03 286 46",
+    nom: "Mr. ANDRIAMAMONJY Bruce Nina",
+    role: "Responsable Canal plus Ambalavao",
+    contact: "034 38 442 36",
 },];
 
       /* ====== ICÔNES (SVG intégrés, style trait) ====== */
