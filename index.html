@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="assets/css/style.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/contact.css" type="text/css">
     <link rel="shortcut icon" href="assets/images/joshmi.ico">
   </head>
   <body>
@@ -203,7 +204,7 @@
           <li><span class="pt"></span>Stage ou projet d'études</li>
         </ul>
         <div class="colonnes" id="colonnes">
-          <!-- généré par le script ci-dessous -->
+          <!-- généré par le script ci-dessous data.js -->
         </div>
       </div>
     </section>
@@ -234,42 +235,71 @@
         <div class="grille g3" id="referencesListe"></div>
       </div>
     </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">  
+      <div class="contact-shell">
+        <header class="contact-intro">
+          <div class="heading-row">
+            <span class="heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2" stroke="currentColor" stroke-width="1.7" />
+                <path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2 id="contact-title">Contact</h2>
+          </div>
+        </header>
+        <div class="form-card">
+            <div class="form-card-heading">
+              <div>
+                <h3>Parlons de votre projet</h3>
+                <p>Remplissez le formulaire, je vous répondrai dès que possible.</p>
+              </div>
+              <span class="required-note"><span aria-hidden="true">*</span> Champs obligatoires</span>
+            </div>
 
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <h2>
-          <span class="badge"><i class="ic" data-ic="mail"></i></span>Contact
-        </h2>
-        <p class="intro">
-          Vous portez un projet en développement ou en data science ?
-          Discutons-en ! Je serais ravi d'échanger et de collaborer avec vous.
-        </p>
-        <div class="coord">
-          <div>
-            <span class="badge"><i class="ic" data-ic="mail"></i></span>
-            <div>
-              <small>E-mail</small><a href="mailto:joshimi.michel@outlook.fr">joshimi.michel@outlook.fr</a>
-              <small>Github:</small><a href="#">https://github.com/Joshmi-Michel/</a>
-            </div>
-          </div>
-          <div>
-            <span class="badge"><i class="ic" data-ic="phone"></i></span>
-            <div>
-              <small>Téléphone</small
-              ><a href="tel:+261340856622">+261 34 08 566 22</a><br /><a
-                href="tel:+261329453016"
-                >+261 32 94 530 16</a
-              >
-            </div>
-          </div>
-          <div>
-            <span class="badge"><i class="ic" data-ic="pin"></i></span>
-            <div>
-              <small>Adresse</small>Ambatomaro Antsobolo, ANTANANARIVO (101)
-            </div>
-          </div>
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Votre nom <span aria-hidden="true">*</span></label>
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Ex. Alex Martin" required minlength="2">
+                  <small class="field-error" id="name-error"></small>
+                </div>
+
+                <div class="field">
+                  <label for="email">Votre adresse e-mail <span aria-hidden="true">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required>
+                  <small class="field-error" id="email-error"></small>
+                </div>
+
+                <div class="field field-full">
+                  <label for="subject">Sujet <span aria-hidden="true">*</span></label>
+                  <input id="subject" name="subject" type="text" placeholder="Ex. Création d’un site web" required minlength="5" maxlength="120" aria-describedby="subject-error">
+                  <small class="field-error" id="subject-error"></small>
+                </div>
+
+                <div class="field field-full">
+                  <label for="message">Votre message <span aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" rows="6" maxlength="1000" placeholder="Parlez-moi de votre projet, de vos besoins ou de votre idée…" required minlength="10"></textarea>
+                  <div class="textarea-footer">
+                    <small class="field-error" id="message-error"></small>
+                    <small class="character-count"><span id="message-count">0</span> / 1000</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-bottom">
+                <button class="submit-button" type="submit">
+                  <span>Envoyer le message</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
         </div>
-      </div>
+        <p class="contact-footer">Au plaisir de vous lire.</p>
+      </div>  
     </section>
     <footer>
       <p id="foot">
@@ -293,9 +323,13 @@
     letter-spacing: normal;
     hyphens: auto;
   }
+
+  
 </style>
 <script type="text/Javascript" src="assets/js/traduction.js" defer></script>
 <script type="text/Javascript"  src="assets/js/data.js" defer></script>
+<script type="text/Javascript"  src="assets/js/contact.js" defer></script>
+<script type="text/Javascript"  src="assets/js/validation.js" defer></script>
 <script type="text/Javascript">
     const translateBtn = document.getElementById("translateBtn");
     const languageMenu = document.getElementById("languageMenu");
