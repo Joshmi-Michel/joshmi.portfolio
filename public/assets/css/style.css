@@ -600,6 +600,42 @@ footer p {
 
 /** Sweetalert2*/
 .swal-btn { color: #10303a !important; font-weight: 600; }
+
+/* Boutton retour vers le haut*/
+#retourHaut {
+    display: none;
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #e9aa24;
+    color: #073746;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+#retourHaut svg {
+    width: 25px;
+    height: 25px;
+}
+#retourHaut:hover {
+    background-color: #f5bd3c;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+#retourHaut:active {
+    transform: translateY(-2px);
+}
+
 /**  Bouton traduction   */
 .translate-container {
       position: relative;
