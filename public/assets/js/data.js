@@ -26,7 +26,7 @@ const experiences = [{
 },{
     poste: true,
     date: "2023 – 2024",
-    icon: "globe",
+    icon: "code",
     titre: "Développeur web",
     org: "Agence de produit LFL",
     code_source: [" Code source: https://github.com/Joshmi-Michel/Gestion_stock_LFL"],
@@ -148,17 +148,6 @@ const competences = [{
     texte: "UML, MERISE, Agile, Scrum, cycle en V",
 },];
 
-const references = [{
-    nom: "Mr. RANDRIANOMENJANAHARY Noelson",
-    role: "Responsable SIG, Région Haute Matsiatra",
-    contact: "noelsonr@gmail.com",
-    mail: true,
-},{
-    nom: "Mr. ANDRIAMAMONJY Bruce Nina",
-    role: "Responsable Canal plus Ambalavao",
-    contact: "034 38 442 36",
-},];
-
       /* ====== ICÔNES (SVG intégrés, style trait) ====== */
 const ICONS = {
     user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
@@ -166,8 +155,6 @@ const ICONS = {
         '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
     cap: '<path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
     book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
-    globe:
-        '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
     map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     database:
@@ -190,6 +177,33 @@ const ICONS = {
     monitor:
         '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
     mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>',
+    location: `
+        <svg 
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+        </svg> `,
+    language: `
+        <svg 
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21"></path>
+            <path d="M12 3c-2.5 2.5-3.8 5.5-3.8 9S9.5 18.5 12 21"></path>
+        </svg>`,
+    availability: `
+        <svg
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m8 12 2.5 2.5L16 9"></path>
+        </svg>`
 };
 const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 const ic = (n) => `<i class="ic">${svg(n)}</i>`;
@@ -226,13 +240,10 @@ document.getElementById("formations").innerHTML = formations.map((f) =>
 ).join("");
 
 document.getElementById("competencesListe").innerHTML = competences.map((c) =>
-    `<article class="carte"><span class="badge">${ic(c.icon)}</span><h3>${esc(c.titre)}</h3><p class="sub">${esc(c.texte)}</p></article>`,
+    `<article class="skill-box"><span class="badge">${ic(c.icon)}</span><h3>${esc(c.titre)}</h3><p class="sub">${esc(c.texte)}</p></article>`,
 ).join("");
 
-document.getElementById("referencesListe").innerHTML = references.map((r) =>
-    `<article class="carte ref"><span class="badge">${ic("user")}</span><h3>${esc(r.nom)}</h3><p>${esc(r.role)}</p>
-    <p>${r.mail ? `<a href="mailto:${esc(r.contact)}">${esc(r.contact)}</a>` : esc(r.contact)}</p></article>`,
-).join("");
+
 
       /* Icônes des éléments statiques */
 document.querySelectorAll("[data-ic]").forEach((el) => (el.innerHTML = svg(el.dataset.ic)));
