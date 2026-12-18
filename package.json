@@ -1,16 +1,19 @@
 {
-  "name": "joshmi.portfolio",
+  "name": "joshmi-portfolio",
   "version": "1.0.0",
-  "description": "Structure du site :",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch server.js",
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "openai": "^7.71.0"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "resend": "^4.0.0",
+    "sweetalert2": "^11.26.28"
+  },
+  "engines": {
+    "node": ">=18.18"
   }
 }
