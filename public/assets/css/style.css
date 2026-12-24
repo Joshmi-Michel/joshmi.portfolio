@@ -395,7 +395,7 @@ nav .btn {
     padding: 27px 23px;
     position: relative;
     overflow: hidden;
-    transition: .3s
+    transition: .3s;
 }
 .service-card:before {
     content: "";
@@ -428,7 +428,7 @@ nav .btn {
     color: #385960;
     font-size: 12px;
     margin: 11px 0;
-     text-align: justify;
+    text-align: justify;
     text-justify: inter-word;
     word-spacing: 0;
     letter-spacing: 0;
