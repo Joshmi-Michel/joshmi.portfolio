@@ -8,6 +8,7 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "deepl-node": "^2.2.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "resend": "^4.0.0",
