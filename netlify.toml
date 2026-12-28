@@ -5,5 +5,11 @@
 [functions]
   node_bundler = "esbuild"
 
+
+[[redirects]]
+  from = "/api/translate"
+  to = "/.netlify/functions/translate"
+  status = 200
+
 [build.environment]
   NODE_VERSION = "22"
