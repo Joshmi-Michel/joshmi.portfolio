@@ -99,7 +99,7 @@ form.addEventListener('submit', async (event) => {
     if(!response.ok){
       const error = new Error(data.error || `Impossible d'envoyer le message. Réssayez plus tard.`);
       error.status = response.status;
-      error.field  = data.errors || {};
+      error.fields  = data.errors || {};
       throw error;
     }
 
@@ -139,5 +139,355 @@ form.addEventListener('submit', async (event) => {
     button.disabled = false;
     button.querySelector('span').textContent = 'Envoyer le message';
   }
-
 });
+
+
+/* =====================================================
+   2. DEEPL MULTILINGUAL TRANSLATION
+   Joshimi.Portfolio
+===================================================== */
+(() => {
+  const API_URL = '/.netlify/functions/translate';
+
+  const languageSelect = document.getElementById('languageSelect');
+  const translateBtn = document.getElementById('translateBtn');
+  const languageMenu = document.getElementById('languageMenu');
+  const statusElement = document.getElementById('translation-status');
+
+  if (!languageSelect || !translateBtn || !languageMenu) {
+    console.error('Éléments de traduction introuvables.');
+    return;
+  }
+
+  const LANGUAGES = {
+    FR: 'fr',
+    'EN-US': 'en',
+    DE: 'de',
+    PL: 'pl'
+  };
+   
+  const NO_TRANSLATE = '[data-no-translate], [translate=no], notranslate';
+  const originalTexts = [];
+  const translationCache = new Map();
+  let isTranslating = false;
+
+  // OUVRIR / FERMER LE MENU
+  translateBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    languageMenu.classList.toggle('active');
+  });
+
+  // FERMER LE MENU EN CLIQUANT AILLEURS
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.translate-container')) {
+      languageMenu.classList.remove('active');
+    }
+  });
+
+  // COLLECTER LES TEXTES ORIGINAUX
+  function collectOriginalTexts() {
+    originalTexts.length = 0;
+
+    const excludedTags = [
+      'SCRIPT', 'STYLE', 'NOSCRIPT',
+      'SVG', 'CODE', 'PRE', 'TEXTAREA'
+    ];
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          const parent = node.parentElement;
+
+          if (!parent) return NodeFilter.FILTER_REJECT;
+
+          if (
+            excludedTags.includes(parent.tagName) ||
+            parent.closest('[data-no-translate]')
+          ) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          if (!node.textContent.trim()) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+
+    let node;
+
+    while ((node = walker.nextNode())) {
+      const original = node.textContent;
+
+      originalTexts.push({
+        type: 'text',
+        node,
+        original,
+        leading: original.match(/^\s*/)[0],
+        trailing: original.match(/\s*$/)[0]
+      });
+    }
+
+    // ATTRIBUTS HTML
+    const attributes = [
+      'placeholder',
+      'title',
+      'aria-label',
+      'alt'
+    ];
+
+    document.querySelectorAll('*').forEach(element => {
+      if (
+        excludedTags.includes(element.tagName) ||
+        element.closest(NO_TRANSLATE)
+      ) {
+        return;
+      }
+
+      attributes.forEach(attribute => {
+        const value = element.getAttribute(attribute);
+
+        if (value && value.trim()) {
+          originalTexts.push({
+            type: 'attribute',
+            element,
+            attribute,
+            original: value
+          });
+        }
+      });
+    });
+  }
+
+  // RESTAURER LES TEXTES FRANÇAIS
+  function restoreOriginalTexts() {
+    originalTexts.forEach(item => {
+      if (item.type === 'text') {
+        item.node.textContent = item.original;
+      } else {
+        item.element.setAttribute(item.attribute, item.original);
+      }
+    });
+
+    document.documentElement.lang = 'fr';
+  }
+
+  // DÉCOUPER EN LOTS
+  function createChunks(items, size = 50) {
+    const chunks = [];
+
+    for (let i = 0; i < items.length; i += size) {
+      chunks.push(items.slice(i, i + size));
+    }
+
+    return chunks;
+  }
+
+  // COMMUNIQUER AVEC L'API DEEPL
+  async function translateBatch(texts, targetLang) {
+    const cacheKey = JSON.stringify([targetLang, texts]);
+
+    if (translationCache.has(cacheKey)) {
+      return translationCache.get(cacheKey);
+    }
+    try{
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          texts,
+          targetLang
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success) {
+        console.error('Erreur API DeepL:', {
+          status: response.status,
+          response: data,
+          targetLang,
+          numberOfTexts: texts.length
+        });
+
+        throw new Error(data.details || data.error || `Erreur HTTP ${response.status}`);
+      }
+
+      if ( !Array.isArray(data.translations) ||
+        data.translations.length !== texts.length
+      ) {
+        throw new Error('Nombre traduction incorrect.');
+      }
+
+      translationCache.set(cacheKey, data.translations);
+
+      return data.translations;
+    }catch(error){
+      console.error('Erreur translationBatch :', error)
+      throw error;
+    }
+  }
+
+  // APPLIQUER LES TRADUCTIONS
+  function applyTranslations(items, translations) {
+    items.forEach((item, index) => {
+      const translated = translations[index];
+
+      if (typeof translated !== 'string') return;
+
+      if (item.type === 'text') {
+        item.node.textContent =
+          item.leading + translated + item.trailing;
+      } else {
+        item.element.setAttribute(item.attribute, translated);
+      }
+    });
+  }
+
+  // AFFICHER LE STATUT
+  function updateStatus(message) {
+    if (statusElement) {
+      statusElement.textContent = message;
+    }
+  }
+
+  /*=================================
+           TRADUCTION PRINCIPALE 
+  ===================================*/
+  async function changeLanguage(targetLang) {
+    if (isTranslating) return;
+
+    if (!Object.hasOwn(LANGUAGES, targetLang)) return;
+
+    isTranslating = true;
+    languageSelect.disabled = true;
+
+    try {
+      restoreOriginalTexts();
+
+      // FRANÇAIS : RESTAURATION UNIQUEMENT
+      if (targetLang === 'FR') {
+        updateStatus('');
+        return;
+      }
+      updateStatus('Traduction en cours ...');
+      const chunks = createChunks(originalTexts, 40);
+      let completed = 0;
+
+      for (const chunk of chunks) {
+        const texts = chunk.map(item =>
+          item.type === 'text'
+            ? item.original.trim()
+            : item.original
+        );
+        const translations = await translateBatch(
+          texts,
+          targetLang
+        );
+        applyTranslations(chunk, translations);
+        completed++;
+        updateStatus(
+          `Traduction ${Math.round(
+            completed / chunks.length * 100
+          )}%`
+        );
+      }
+
+      document.documentElement.lang = LANGUAGES[targetLang];
+      updateStatus('✓ Traduction terminée');
+
+    } catch (error) {
+      console.error('DeepL Error:', error);
+
+      restoreOriginalTexts();
+
+      languageSelect.value = 'FR';
+
+      updateStatus('Erreur de traduction');
+
+      popup.fire({
+        icon: 'error',
+        title: 'Traduction impossible',
+        text: error.message || 'Vérifiez votre connexion et réessayez.',
+        confirmButtonText: 'Fermer'
+      });
+
+    } finally {
+      languageSelect.disabled = false;
+      isTranslating = false;
+    }
+    /*==============================================
+       TRADUCTION PLACEHOLDER [INPUT] / [TEXTAREA]
+     ==============================================*/
+    document.addEventListener("DOMContentLoaded", function(){
+        function protectNames(){
+          const elements = document.querySelectorAll("notranslate");
+
+          elements.forEach(element => {
+            element.setAttribute("translate", "no");
+            element.classList.add("notranslate");
+          });
+        }
+        protectNames();
+        //surveiller les modificarion du contennu de la page
+        const observer = new MutationObserver(protectNames);
+        observer.observe(document.body,{
+           childList: true,
+           subtree: true
+        });
+    });
+
+  // recuperer les placeholder
+    const placeholderElements = document.querySelectorAll('input[placeholder], textarea[placeholder]');
+
+    //Recuperer les textes originaux
+    const placeholderTexts = Array.from(placeholderElements).map(element => {
+      if (!element.dataset.originalPlaceholder) {
+          element.dataset.originalPlaceholder =
+              element.getAttribute("placeholder");
+      }
+      return element.dataset.originalPlaceholder;
+    });
+    
+    //traduire placeholder evec Deepl
+      if(placeholderTexts.length > 0){
+        const placeholderTranslations = await translateBatch(placeholderTexts, targetLang);
+        //Appliquer Traductions
+        placeholderElements.forEach((element, index) => {
+          const translatedText = placeholderTranslations[index];
+          if(typeof translatedText === "string" && translatedText.trim()){
+            element.placeholder = translatedText;
+          }
+        });
+      }
+  }
+
+  // CLIC SUR LES LANGUES DU MENU
+  languageMenu.querySelectorAll('[data-language]').forEach(button => {
+    button.addEventListener('click', (event) => { event.stopPropagation();
+      const selectedLanguage = button.dataset.language;
+      languageSelect.value = selectedLanguage;
+      languageMenu.classList.remove('active');
+      changeLanguage(selectedLanguage);
+    });
+  });
+  // INITIALISATION
+  collectOriginalTexts();
+
+  languageSelect.value = 'FR';
+
+  document.documentElement.lang = 'fr';
+
+  // CHANGEMENT DE LANGUE
+  languageSelect.addEventListener('change', event => {
+    changeLanguage(event.target.value);
+  });
+
+  console.log('DeepL Multilingual Translation initialized.');
+})();
