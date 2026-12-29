@@ -16,7 +16,8 @@
   <body id="haut">
     <nav aria-label="Navigation principale">
       <div class="wrap">
-        <ul>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">☰</button>
+        <ul  id="menu-principal">
           <li>
             <a href="#apropos"><i class="ic" data-ic="user"></i> À propos</a>
           </li>
@@ -496,4 +497,22 @@
     });
     //  Date footer 
     document.getElementById("year").textContent = new Date().getFullYear();
+    
+    // Menu navbar pour affichage Mobile
+    const menuBtn = document.getElementById("menuBtn");
+    const menu    = document.getElementById("menu-principal");
+    
+    function ouvrirMenu(ouvert){
+      menu.classList.toggle("ouvert", ouvert);
+      menuBtn.setAttribute("aria-expanded", ouvert);
+      menuBtn.textContent = ouvert ? "x" :  "☰";
+    }
+    menuBtn.addEventListener("click", () => ouvrirMenu(!menu.classList.contains("ouvert")));
+    menu.addEventListener("click", (e) => {
+      if(e.target.closest("a")) ouvrirMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") ouvrirMenu(false);
+    });
+
 </script>
