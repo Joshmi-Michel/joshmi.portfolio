@@ -38,6 +38,20 @@ export async function handleContact(body) {
     console.error('Variables d’environnement manquantes');
     return { status: 500, body: { error: 'Le service est mal configuré.' } };
   }
+  console.log("===== DIAGNOSTIC CONTACT =====");
+    console.log(
+      "RESEND_API_KEY :",
+      RESEND_API_KEY ? "OK" : "MANQUANTE"
+    );
+    console.log(
+      "CONTACT_TO_EMAIL :",
+      CONTACT_TO_EMAIL ? "OK" : "MANQUANTE"
+    );
+console.log(
+  "CONTACT_FROM_EMAIL :",
+  CONTACT_FROM_EMAIL ? "OK" : "MANQUANTE"
+);
+console.log("==============================");
 
   try {
     const resend = new Resend(RESEND_API_KEY);
