@@ -882,3 +882,73 @@ footer p {
     justify-content: space-between;
     gap: 15px
 }
+
+/* =====================================================
+   RESPONSIVE : navigation et petits écrans
+===================================================== */
+.menu-btn { display: none; }
+
+@media (max-width: 1024px) {
+    nav .wrap { min-height: 56px; }
+    .menu-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        background: transparent;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    nav ul#menu-principal {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 8px 16px 16px;
+        background: var(--nuit);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+    }
+    nav ul#menu-principal.ouvert { display: flex; }
+    nav ul#menu-principal a { padding: 12px; font-size: 1rem; }
+    nav .translate-container { float: none; margin: 0 0 0 auto; }
+    #translation-status {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        white-space: nowrap;
+        font-size: 0.75rem;
+        background: var(--nuit);
+    }
+    .language-menu { z-index: 1001; }
+}
+
+@media (max-width: 900px) {
+    .contact-section .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    nav .translate-container .btn { display: inline-flex; }
+    .hero .wrap { flex-direction: column; align-items: center; text-align: center; }
+    .hero .btns { justify-content: center; }
+    .skills-grid,
+    .contact-section .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .contact-section .field { min-width: 0; }
+    .contact-section input:not(.trap),
+    .contact-section textarea { width: 100%; font-size: 16px; }
+    body #apropos,
+    body #qualif,
+    body .service-card li { text-align: left; }
+    .contact-details a,
+    .references-container cite { overflow-wrap: anywhere; }
+    .footer .container { flex-direction: column; }
+    #retourHaut { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+}
