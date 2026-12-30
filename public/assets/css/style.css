@@ -780,35 +780,74 @@ footer p {
 #retourHaut {
     display: none;
     position: fixed;
+
+    /* Séparation du badge Netlify */
     right: 25px;
-    bottom: 25px;
+    bottom: 85px;
+
     z-index: 9999;
+
     width: 52px;
     height: 52px;
+
     padding: 0;
     border: none;
     border-radius: 50%;
+
     background-color: #e9aa24;
     color: #073746;
+
     cursor: pointer;
+
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    display: none;
+
     align-items: center;
     justify-content: center;
+
     transition: all 0.3s ease;
 }
+
+/* Icône SVG */
 #retourHaut svg {
     width: 25px;
     height: 25px;
 }
+
+/* Effet au survol */
 #retourHaut:hover {
     background-color: #f5bd3c;
     color: white;
+
     transform: translateY(-5px);
+
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
+
+/* Effet au clic */
 #retourHaut:active {
     transform: translateY(-2px);
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    #retourHaut {
+        right: 15px;
+        bottom: 80px;
+
+        width: 46px;
+        height: 46px;
+    }
+
+    #retourHaut svg {
+        width: 22px;
+        height: 22px;
+    }
+
 }
 
 /**  Bouton traduction   */
